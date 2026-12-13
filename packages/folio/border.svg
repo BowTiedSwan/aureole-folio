@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<defs>
+  <g id="band">
+    <path fill="#243f5c" stroke="#91743f" d="M0 0h96v16H0z"/>
+    <path d="M0 2h96M0 14h96M0 9Q12 -1 24 8t24 0t24 0t24 0" fill="none" stroke="#dfbd78" stroke-width=".8"/>
+    <g id="bud" fill="#cfa75f"><path d="M18 5q-5 0-5 6q5-1 5-6m4 3q5 0 6 5q-5 1-6-5"/><circle cx="7" cy="7" r="1.1"/></g>
+    <use href="#bud" x="48"/>
+    <path fill="#eed79b" d="m47 4 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>
+  </g>
+  <g id="rose">
+    <rect x="1" y="1" width="14" height="14" rx="1" fill="#813830" stroke="#ddba78"/>
+    <path d="M8 2q6 4 0 6q-6-2 0-6m6 6q-4 6-6 0q2-6 6 0m-6 6q-6-4 0-6q6 2 0 6M2 8q4-6 6 0q-2 6-6 0" fill="#d3ab64"/>
+    <circle cx="8" cy="8" r="1.7" fill="#253b50"/>
+  </g>
+</defs>
+<use href="#band"/><use href="#band" transform="rotate(90 48 48)"/><use href="#band" transform="rotate(180 48 48)"/><use href="#band" transform="rotate(270 48 48)"/>
+<use href="#rose"/><use href="#rose" x="80"/><use href="#rose" y="80"/><use href="#rose" x="80" y="80"/>
+</svg>

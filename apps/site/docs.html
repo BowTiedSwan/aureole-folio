@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Field manual · Aureole Folio</title><link rel="stylesheet" href="./site.css"></head><body>
+<header class="bar"><a class="brand" href="./">✺ &nbsp; Aureole Folio</a><nav><a href="./">Specimens</a><a href="https://github.com/BowTiedSwan/aureole-folio">GitHub ↗</a></nav></header>
+<main class="manual"><p class="label">Workshop edition &nbsp; / &nbsp; 0.1</p><h1>Field manual</h1>
+<p>Build a folio from a title and an ordered set of sections. Each section can have a miniature, an opening initial, and a margin of its own.</p>
+<p><a href="#install">Install</a> · <a href="#compose">Compose</a> · <a href="#art">Illustrate</a> · <a href="#agents">Equip an agent</a> · <a href="#sources">Reference cabinet</a></p>
+<h2 id="install">I. Install the SDK</h2><p>In a browser project with a CSS-aware bundler, install the versioned GitHub release:</p>
+<pre>npm install https://github.com/BowTiedSwan/aureole-folio/releases/download/v0.1.0/aureole-folio-0.1.0.tgz</pre>
+<p>To run this entire workshop instead, use Node 22.12 or newer:</p>
+<pre>git clone https://github.com/BowTiedSwan/aureole-folio.git
+cd aureole-folio
+npm ci
+npm run dev</pre>
+<h2 id="compose">II. Compose a leaf</h2><p>Place <code>&lt;main id="leaf"&gt;&lt;/main&gt;</code> in your HTML, then run this in the browser entry point:</p>
+<pre>import { mountFolio, appendSection } from 'aureole-folio'
+import { plates } from 'aureole-folio/plates'
+import 'aureole-folio/style.css'
+
+const draft = {
+  lang: 'he', theme: 'herbal', title: 'ספר הגן', sections: []
+}
+const folio = appendSection(draft, {
+  heading: 'ענף זית', text: 'בגן צומח עץ זית עתיק.',
+  initial: true, margin: 'תצפית ראשונה',
+  figure: plates.herbal, placement: 'end'
+})
+const dispose = mountFolio(document.querySelector('#leaf'), folio)
+// Call dispose() before replacing the leaf or unmounting its host.</pre>
+<p>Choose <code>celestial</code>, <code>herbal</code>, or <code>notebook</code>. Use <code>rubric</code> for a line above the title. <code>lang: 'he'</code> and <code>'ar'</code> select right-to-left flow; set <code>dir</code> explicitly for mixed-language editions. Supply text in reading order. Opening Hebrew and Arabic words stay together. Pretext measures the title on resize; paragraph shaping and selection stay native.</p>
+<p><code>placement: 'start' | 'end' | 'plate'</code> wraps text beside the illustration or gives the image its own row. Wide leaves put notes alongside the paragraph; narrow leaves keep them directly underneath. Override <code>.af-page</code> variables <code>--af-paper</code>, <code>--af-ink</code>, <code>--af-rubric</code> and <code>--af-gold</code> after importing the stylesheet. For custom repeated ornament, override <code>border-image</code> with your own nine-slice SVG, preserving its four corners.</p>
+<h2 id="art">III. Commission an illustration</h2><p>A file, a procedural drawing and a model output all resolve to <code>{src, alt}</code>. Assign that object to <code>figure</code> or <code>marginArt</code>. Decorative images use an empty alt string.</p>
+<pre>import { svgAsset, generateAsset } from 'aureole-folio'
+const star = svgAsset(`&lt;svg xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 20 20"&gt;&lt;path fill="#ad8747"
+  d="m10 0 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/&gt;&lt;/svg&gt;`, '')
+
+const art = await generateAsset({
+  prompt: 'A single olive sprig, ink on ivory, no lettering',
+  alt: 'An olive sprig with two ripe fruits'
+}, async request =&gt; {
+  // Your server calls the chosen model and stores the image.
+  const res = await fetch('/api/illustrations', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(request)
+  })
+  if (!res.ok) throw Error('Illustration request failed')
+  return (await res.json()).url
+})</pre><p>The provider endpoint belongs to your application. Generate once and save the returned asset with the folio; mounting never calls a model.</p>
+<h2 id="agents">IV. Equip an agent</h2><pre>npx skills add BowTiedSwan/aureole-folio --skill illuminate-folio</pre>
+<p>Or copy <a href="https://github.com/BowTiedSwan/aureole-folio/tree/main/skills/illuminate-folio">skills/illuminate-folio</a> to your agent’s skills directory. Ask: “Make an Arabic notebook about the shape of an olive leaf, with a figure on the reading-start side and one marginal observation.” Use the <a href="https://github.com/BowTiedSwan/aureole-folio/blob/main/packages/folio/schema.json">JSON Schema</a> for structured output and <code>validateFolio(candidate)</code> before rendering. Restrict external image origins to your application’s asset policy.</p>
+<h2 id="sources">V. The reference cabinet</h2><p>Use these as composition studies. The three Met reproductions on the specimen page are public domain. The other links open institutional records or facsimiles; the SDK’s plates are original drawings.</p>
+<dl>
+<dt><a href="https://www.metmuseum.org/art/collection/search/451402">Al-Jazari, The Elephant Clock · 1315</a></dt><dd>A tall mechanical figure occupies nearly the entire leaf. Small ink marks sit beside individual parts. Give a complex diagram a full plate rather than shrinking it into a margin.</dd>
+<dt><a href="https://www.metmuseum.org/art/collection/search/451287">Calligraphy from the Shah Jahan Album · India</a></dt><dd>A narrow painted panel sits off-centre within a much larger rose ground. Build the outer margin, inner rule and text panel as independent layers.</dd>
+<dt><a href="https://www.metmuseum.org/art/collection/search/451683">Qur’an bifolium · probably Gujarat, 15th century</a></dt><dd>Three generous Arabic lines leave room for fine diagonal Persian translations. Use scale and whitespace to distinguish a gloss; on a phone, let it follow the passage.</dd>
+<dt><a href="https://exhibits.uflib.ufl.edu/beasts/hebrew-works.html">Kennicott Bible and Ashkenazi Haggadah · Hebrew manuscripts</a></dt><dd>Compare the Kennicott’s architectural framing with the Haggadah’s marginal animals. A Hebrew opening can be a whole painted word, with a separate figure for the reader to discover.</dd>
+<dt><a href="https://www.getty.edu/art/collection/object/103SBS">Zeyt’un Gospels · T’oros Roslin, 1256</a></dt><dd>Painted columns organize a working concordance. Let a frame communicate the structure of an index, not just surround it.</dd>
+<dt><a href="https://www.getty.edu/art/collection/object/103RVJ">Spinola Hours · Flanders, about 1510–20</a></dt><dd>Miniatures and historiated borders turn the perimeter into another place for narrative. Reserve a footer or corner for a second scene.</dd>
+<dt><a href="https://www.vam.ac.uk/articles/explore-leonardo-da-vincis-notebooks-codex-forster-iii">Leonardo, Codex Forster III · Milan, about 1490–93</a></dt><dd>Compare the head study on folio 28r with the architectural sketch on 55v. Build a notebook from observations keyed to a drawing rather than a uniform decorative frame.</dd>
+</dl></main></body></html>

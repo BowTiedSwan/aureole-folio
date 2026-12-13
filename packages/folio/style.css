@@ -1,0 +1,36 @@
+.af-page {
+  --af-paper: #f5e9c9; --af-ink: #33291f; --af-rubric: #823e32; --af-gold: #ad8747;
+  box-sizing: border-box; container-type: inline-size; position: relative; color: var(--af-ink);
+  background: radial-gradient(ellipse at 60% 40%, #fff8df88, transparent 70%), var(--af-paper);
+  border: 16px solid var(--af-gold); border-image: url('./border.svg') 16 round;
+  padding: clamp(17px, 4vw, 48px); font: 1.05rem/1.58 Georgia, 'Times New Roman', serif;
+  overflow-wrap: anywhere;
+}
+.af-herbal { --af-paper: #efeed7; --af-rubric: #345941; border-image: none; border: 8px double #79825a; }
+.af-notebook { --af-paper: #ede1c5; --af-rubric: #70452e; border-image: none; border: 1px solid #a68e66; background: repeating-linear-gradient(0deg, transparent 0 27px, #98734a27 28px), var(--af-paper); }
+.af-rubric { color: var(--af-rubric); font: 600 .68rem/1.6 ui-monospace, monospace; text-transform: uppercase; margin: 0 0 .7rem; }
+.af-page:dir(ltr) .af-rubric { letter-spacing: .16em; }
+.af-title { font: 500 clamp(2rem, 8cqi, 4.8rem)/1.06 Georgia, serif; margin: 0; }
+.af-head { padding-block-end: 1rem; border-block-end: 1px solid var(--af-gold); }
+.af-heading { color: var(--af-rubric); margin: 1em 0 .25em; font-size: 1.15em; }
+.af-section { display: flow-root; margin-block-start: 1.1em; }
+.af-body { display: flow-root; min-width: 0; }
+.af-text { margin: 0; }
+.af-initial { float: inline-start; font: 2.8em/1 Georgia, serif; margin: .06em .14em 0 0; margin-inline: 0 .15em; padding: .07em .12em; border: 3px double #d6b870; color: #ffdd94; background: #29445c; }
+.af-page:dir(rtl) .af-initial { font-size: 1.65em; line-height: 1.45; }
+.af-herbal .af-initial { background: #415a43; }
+.af-notebook .af-initial { color: var(--af-rubric); background: transparent; border: 0; }
+.af-figure { margin: 0 auto 1em; }
+.af-start,.af-end { width: 40%; }
+.af-start { float: inline-start; margin-inline-end: 1em; }
+.af-end { float: inline-end; margin-inline-start: 1em; }
+.af-art { display: block; width: 100%; height: auto; }
+.af-margin { margin-block-start: .8rem; color: var(--af-rubric); border-inline-start: 1px solid var(--af-gold); padding-inline-start: .8em; font-size: .85em; font-style: italic; }
+.af-margin p { margin: 0; }
+.af-margin img { max-width: 9rem; }
+@container (min-width: 36rem) {
+  .af-section:has(.af-margin) { display: grid; grid-template-columns: minmax(0, 1fr) 24%; gap: 1.4em; }
+}
+@container (max-width: 19rem) {
+  .af-figure { float: none; width: 100%; margin-inline: 0; }
+}

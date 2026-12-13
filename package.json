@@ -1,0 +1,11 @@
+{
+  "name": "aureole-workshop",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w folio-site",
+    "build": "npm run build -w folio-site",
+    "test": "node --test tests/*.test.js"
+  }
+}

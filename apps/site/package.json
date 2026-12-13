@@ -1,0 +1,8 @@
+{
+  "name": "folio-site",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "vite", "build": "vite build"},
+  "dependencies": {"aureole-folio": "0.1.0"},
+  "devDependencies": {"vite": "^7.3.0"}
+}

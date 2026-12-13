@@ -1,0 +1,15 @@
+{
+  "name": "aureole-folio",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./plates": "./plates.js",
+    "./style.css": "./style.css",
+    "./schema.json": "./schema.json"
+  },
+  "dependencies": {
+    "@chenglou/pretext": "1.0.0",
+    "ajv": "^8.17.1"
+  }
+}
