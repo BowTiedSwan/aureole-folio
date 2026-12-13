@@ -35,6 +35,19 @@ select { display:block; margin-top:.4em; }
 .gallery img { width:100%; height:230px; background:#e4dccb; object-fit:contain; padding:12px; }
 .gallery b,.gallery small { display:block; }
 .manual { max-width:800px; margin:3rem auto; }
+.specimen-book { max-width:1080px; margin:auto; }
+.specimen-book h1 { font-size:clamp(3.2rem,7vw,7rem); line-height:1; }
+#contents { justify-content:flex-start; flex-wrap:wrap; }
+#contents a,.recipe { text-decoration:underline; text-underline-offset:.3em; }
+.book-entry { margin:2em 0 4em; border-top:1px solid #ad9f88; scroll-margin-top:1rem; }
+.entry-label { max-width:65ch; }
+.entry-label h2 { font-size:2rem; margin:.1em 0; }
+.entry-frame { background:#394736; padding:clamp(8px,2vw,24px); }
+#clock .entry-frame { background:#634b38; }
+#lavender .entry-frame { background:#646b52; }
+.book-entry .af-plate { max-width:720px; }
+.book-entry .af-start { max-width:245px; }
+.recipe { display:inline-block; margin-top:.75em; }
 .manual h2 { border-top:1px solid #b5a485; margin:2rem 0 .6rem; padding-top:1rem; }
 pre { background:#293b32; color:#fff4d9; padding:1em; overflow:auto; font-size:.87rem; }
 @media(max-width:740px) { .spread,.gallery { grid-template-columns:1fr; } .spread { padding-top:28px; } .bar { flex-wrap:wrap; } .gallery img {height:270px;} }
